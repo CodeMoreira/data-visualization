@@ -4,7 +4,7 @@ import UpsertUser from "./upsertUser.tsx";
 
 export default function UsersSection() {
   const [isLoading, setIsLoading] = useState(false);
-  const [pages, setPages] = useState<string[]>([]);
+  const [pages, setPages] = useState<{ id: string; title: string }[]>([]);
   const [openUpsertModal, setOpenUpsertModal] = useState(false);
   const [users, setUsers] = useState<User[]>([]);
   const [editUser, setEditUser] = useState<User | null>(null);
@@ -13,7 +13,7 @@ export default function UsersSection() {
     const res = await fetch("/api/pages");
     if (res.ok) {
       const data = (await res.json()) as Page[];
-      setPages(data.map(({ title }) => title));
+      setPages(data.map(({ id, title }) => ({ id, title })));
     }
   }
 

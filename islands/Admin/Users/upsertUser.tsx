@@ -3,7 +3,7 @@ import { useEffect, useState } from "preact/hooks";
 import { MultSelect } from "../../components/MultSelect.tsx";
 
 interface UpsertUserProps {
-  pages: string[];
+  pages: { id: string; title: string }[];
   editUser: User | null;
   open: boolean;
   setOpen: (open: boolean) => void;
@@ -152,7 +152,10 @@ export default function UpsertUser({
           <div>
             <h4 class="text-sm font-semibold mb-2">Pginas acessíveis</h4>
             <MultSelect
-              options={pages}
+              options={pages.map((page) => ({
+                value: page.id,
+                label: page.title
+              }))}
               selected={newUser.accessiblePages}
               onChange={(pages) =>
                 setNewUser({ ...newUser, accessiblePages: pages })

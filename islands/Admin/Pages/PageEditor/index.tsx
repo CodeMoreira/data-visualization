@@ -51,6 +51,7 @@ export default function PageEditor({ pageId }: PageEditorProps) {
     const res = await fetch("/api/datasources");
     if (res.ok) {
       const data = await res.json();
+      if (!data) return;
       setDataSources(data);
     }
   }

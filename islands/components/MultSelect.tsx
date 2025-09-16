@@ -2,7 +2,7 @@ import { useState } from "preact/hooks";
 import { generatePastelColor } from "./../../utils/index.ts";
 
 interface MultSelectProps {
-  options: string[];
+  options: { value: string; label: string }[];
   selected: string[];
   onChange: (selected: string[]) => void;
 }
@@ -62,26 +62,30 @@ export function MultSelect({ options, selected, onChange }: MultSelectProps) {
       >
         <div class="flex gap-2 items-center">
           {selected.length > 0
-            ? selected.map((item) => (
-                <ItemSelected
-                  key={item}
-                  item={item}
-                  color={colors[item]}
-                  onClick={() => handleOptionClick(item)}
-                />
-              ))
+            ? selected.map((item) => {
+                const value = options.find((option) => option.value === item);
+
+                return (
+                  <ItemSelected
+                    key={item}
+                    item={value?.label ?? item}
+                    color={colors[item]}
+                    onClick={() => handleOptionClick(item)}
+                  />
+                );
+              })
             : "Selecione"}
         </div>
         {isOpen ? "▲" : "▼"}
       </button>
       {isOpen && (
         <div class="absolute z-10 w-full bg-slate-700 border border-slate-600 rounded-lg">
-          {options.map((option) => (
+          {options.map(({ value, label }) => (
             <div
               class="px-4 py-2 hover:bg-slate-600 cursor-pointer"
-              onClick={() => handleOptionClick(option)}
+              onClick={() => handleOptionClick(value)}
             >
-              {option}
+              {label}
             </div>
           ))}
         </div>
